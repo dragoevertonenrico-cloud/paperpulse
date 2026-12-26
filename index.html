@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperPulse — Print-Ready Greeting Cards (EN/IT/ES/DE)</title>
+<meta name="description" content="Design customizable, print-ready greeting cards in 4 languages. Export high-resolution PDFs with bleed, crop marks and fold lines for home printers, copy centers and florists.">
+<meta name="keywords" content="greeting cards, print ready, pdf, birthday, wedding, sympathy, baptism, mother's day, card maker, print shop">
+<meta property="og:title" content="PaperPulse — Print-Ready Greeting Cards">
+<meta property="og:description" content="Create beautiful greeting cards in seconds and export print-shop-ready PDFs.">
+<meta property="og:type" content="website">
+
+<!-- Google Fonts — full Latin Extended coverage for EN / IT / ES / DE (graceful offline fallbacks) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Caveat:wght@400..700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo">P</div>
+        <div>
+          <b>PaperPulse</b>
+          <small data-i18n="brandTag">Print-ready greeting cards</small>
+        </div>
+      </div>
+      <div class="right">
+        <label class="sr" for="langSel" data-i18n="langLabel">Language</label>
+        <select id="langSel" class="pill" aria-label="Language">
+          <option value="en">EN — English</option>
+          <option value="it">IT — Italiano</option>
+          <option value="es">ES — Español</option>
+          <option value="de">DE — Deutsch</option>
+        </select>
+        <button id="themeBtn" class="icon-btn" title="Theme" aria-label="Theme">◐</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1 id="heroTitle">Print-ready greeting cards, in four languages.</h1>
+    <p id="heroTagline">Design a beautiful card in seconds, then export a copy-center-ready PDF — 3&nbsp;mm bleed, crop marks and fold lines included.</p>
+    <div class="chips">
+      <span class="chip" data-i18n="chipDpi">300 DPI</span><span class="chip" data-i18n="chipBleed">Bleed + crop marks</span>
+      <span class="chip" data-i18n="chipSizes">A4 · US Letter · 5×7 · A6 · A5</span><span class="chip" data-i18n="chipOffline">100% offline</span>
+    </div>
+  </section>
+
+  <div class="studio">
+
+    <!-- ============ INSPECTOR ============ -->
+    <div class="inspector">
+
+      <section class="panel">
+        <div class="hd"><h3 data-i18n="occasionLabel">Occasion</h3></div>
+        <div class="bd"><div id="occSeg" class="pill-grid"></div></div>
+      </section>
+
+      <section class="panel">
+        <div class="hd"><h3 data-i18n="styleLabel">Style</h3></div>
+        <div class="bd">
+          <div id="styleSeg" class="pill-grid"></div>
+          <div id="sympathyGuard" class="guard" hidden>
+            <p class="guard__note" data-i18n="sympathyLocked">Playful styles are disabled for sympathy cards.</p>
+            <label class="chk"><input type="checkbox" id="sympathyOverride">
+              <span data-i18n="sympathyOverrideLabel">Enable playful styles anyway</span></label>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="hd"><h3 data-i18n="detailsLabel">Card details</h3></div>
+        <div class="bd">
+          <label class="fld"><span data-i18n="fRecipient">Recipient name</span>
+            <input id="fRecipient" class="inp" type="text" autocomplete="off"></label>
+          <label class="fld"><span data-i18n="fSender">Sender name</span>
+            <input id="fSender" class="inp" type="text" autocomplete="off"></label>
+          <label class="fld"><span><span data-i18n="fMessage">Message</span><span id="msgCount" class="count"></span></span>
+            <textarea id="fMessage" class="inp" lang="en"></textarea></label>
+          <label class="fld"><span data-i18n="fDate">Date &amp; signature</span>
+            <input id="fDate" class="inp" type="text" autocomplete="off"></label>
+          <label class="fld"><span data-i18n="fGift">Gift / flower note (optional)</span>
+            <input id="fGift" class="inp" type="text" autocomplete="off"></label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="hd"><h3 data-i18n="artLabel">Artwork &amp; layers</h3></div>
+        <div class="bd">
+          <label class="chk"><input type="checkbox" id="artEnable" checked>
+            <span data-i18n="artEnable">Enable artwork layers</span></label>
+          <div id="artBody" class="art-body">
+            <label class="fld"><span data-i18n="artAsset">Artwork asset</span>
+              <select id="artAsset" class="inp"></select></label>
+            <p class="hint" id="artAssetEmpty" hidden data-i18n="artAssetEmpty">No local artwork found — using the built-in procedural art.</p>
+            <label class="fld"><span><span data-i18n="artTint">Background tint</span><span id="artTintVal" class="count">0%</span></span>
+              <input id="artTint" class="rng" type="range" min="0" max="1" step="0.05" value="0"></label>
+            <label class="fld"><span data-i18n="artTexture">Paper / foil texture</span>
+              <select id="artTexture" class="inp">
+                <option value="auto" data-i18n="artTexAuto">Auto</option>
+                <option value="none" data-i18n="artTexNone">None</option>
+                <option value="paper" data-i18n="artTexPaper">Paper grain</option>
+                <option value="foil" data-i18n="artTexFoil">Foil sheen</option>
+                <option value="dots" data-i18n="artTexDots">Halftone dots</option>
+                <option value="linen" data-i18n="artTexLinen">Linen weave</option>
+              </select></label>
+            <label class="fld"><span><span data-i18n="artTexOpacity">Texture opacity</span><span id="artTexOpacityVal" class="count">18%</span></span>
+              <input id="artTexOpacity" class="rng" type="range" min="0" max="0.6" step="0.02" value="0.18"></label>
+            <label class="fld"><span data-i18n="artAccent">Accent</span>
+              <select id="artAccent" class="inp">
+                <option value="none" data-i18n="artAccNone">None</option>
+                <option value="corner" data-i18n="artAccCorner">Corner</option>
+                <option value="badge" data-i18n="artAccBadge">Badge</option>
+                <option value="frame" data-i18n="artAccFrame">Frame</option>
+              </select></label>
+            <p class="hint" data-i18n="artHint">Layers are applied to the front, inside and back panels.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="hd"><h3 data-i18n="presetHint">Preset greetings</h3></div>
+        <div class="bd"><div id="greetChips" class="greet-chips"></div></div>
+      </section>
+
+      <section class="panel">
+        <div class="hd"><h3 data-i18n="backupLabel">Draft &amp; backup</h3></div>
+        <div class="bd">
+          <div class="row2">
+            <button id="exportJson" class="btn btn--sm" data-i18n="exportJson">Backup preset (JSON)</button>
+            <button id="importJson" class="btn btn--sm" data-i18n="importJson">Restore preset</button>
+          </div>
+          <input id="importFile" type="file" accept="application/json" hidden>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ============ PREVIEW STAGE ============ -->
+    <section class="stage" aria-label="Preview">
+      <div class="stage__bar">
+        <div class="segmented" id="viewTabs" role="tablist" aria-label="View">
+          <button data-view="all" class="on" data-i18n="vAll">All 3 panels</button>
+          <button data-view="front" data-i18n="front">Front</button>
+          <button data-view="inside" data-i18n="inside">Inside</button>
+          <button data-view="back" data-i18n="back">Back</button>
+          <button data-view="sheet" data-i18n="vSheet">Print sheet</button>
+        </div>
+        <div class="zoom-grp">
+          <span class="zlabel" data-i18n="zoomLabel">Zoom</span>
+          <div class="segmented segmented--sm" id="zoomCtl">
+            <button data-zoom="0.75">75%</button>
+            <button data-zoom="1" class="on">100%</button>
+            <button data-zoom="fit" data-i18n="zoomFit">Fit</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage__viewport" id="viewport">
+        <div class="board" id="board" data-view="all" lang="en">
+          <figure class="plate" data-face="front"><canvas id="cvFront" width="520" height="728"></canvas><figcaption data-i18n="front">Front</figcaption></figure>
+          <figure class="plate" data-face="inside"><canvas id="cvInside" width="520" height="728"></canvas><figcaption data-i18n="inside">Inside</figcaption></figure>
+          <figure class="plate" data-face="back"><canvas id="cvBack" width="520" height="728"></canvas><figcaption data-i18n="back">Back</figcaption></figure>
+          <figure class="plate" data-face="sheet"><canvas id="cvSheet" width="1180" height="834"></canvas><figcaption><span data-i18n="vSheet">Print sheet</span><small id="sheetCaption">A4 · folded — outside</small></figcaption></figure>
+        </div>
+      </div>
+
+      <div class="stage__foot">
+        <span id="statusBadge" class="badge" data-i18n="free">Free preview</span>
+        <span class="stage__hint" data-i18n="stageHint">Edit on the left — the preview updates instantly.</span>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- ============ FLOATING EXPORT BAR ============ -->
+<div class="exportbar">
+  <div class="exportbar__meta">
+    <b id="exportBarTitle">Home print · A4</b>
+    <span data-i18n="exportBarHint">Print-ready PDF · 300 DPI · bleed &amp; crop marks</span>
+  </div>
+  <span class="spacer"></span>
+  <button id="exportBtn" class="btn btn--ink btn--lg" data-i18n="exportBtn">Export print-ready PDF</button>
+</div>
+
+<section class="faq">
+  <div class="wrap">
+    <h2 data-i18n="faqTitle">Frequently asked questions</h2>
+    <p class="sub" data-i18n="faqSub">Everything you need to print beautiful cards at home or at a copy center.</p>
+    <div id="faqGrid" class="faq-grid"></div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">PaperPulse — <span data-i18n="footTag">offline-first card studio</span>. <span data-i18n="footNote">Runs entirely in your browser.</span></div>
+</footer>
+
+<!-- ============ EXPORT MODAL ============ -->
+<div id="exportModal" class="modal" hidden>
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__panel" role="dialog" aria-modal="true">
+    <button class="modal__close" data-close aria-label="Close">✕</button>
+    <h2 id="mTitle" data-i18n="mTitle">Export print-ready PDF</h2>
+    <p class="sub" id="mIntro" data-i18n="mIntro">High-resolution, vector-accurate pages. Choose a format below.</p>
+
+    <div class="fmt" id="fmtGroup">
+      <label class="fmt-opt on"><input type="radio" name="fmt" value="home" checked><span class="ic">🖨</span><b data-i18n="fHome">Home print</b><small data-i18n="fHomeDesc">A4 / US Letter folded layout with guide lines</small></label>
+      <label class="fmt-opt"><input type="radio" name="fmt" value="shop"><span class="ic">✂</span><b data-i18n="fShop">Print shop</b><small data-i18n="fShopDesc">5×7 in, A6 or A5 with 3 mm bleed &amp; crop marks</small></label>
+      <label class="fmt-opt"><input type="radio" name="fmt" value="mini"><span class="ic">🌿</span><b data-i18n="fMini">Gift enclosure</b><small data-i18n="fMiniDesc">Compact mini-card for florists and gifts</small></label>
+    </div>
+
+    <div class="row" id="rowPaper">
+      <label data-i18n="paper">Paper</label>
+      <select id="selPaper" class="pill">
+        <option value="a4">A4 (297 × 210 mm, folded)</option>
+        <option value="letter">US Letter (11 × 8.5 in, folded)</option>
+      </select>
+    </div>
+    <div class="row" id="rowSize" hidden>
+      <label data-i18n="size">Size</label>
+      <select id="selSize" class="pill">
+        <option value="5x7">5 × 7 in</option>
+        <option value="a6">A6 (105 × 148 mm)</option>
+        <option value="a5">A5 (148 × 210 mm)</option>
+      </select>
+    </div>
+
+    <button id="downloadBtn" class="btn btn--ink" style="width:100%" data-i18n="download">Download PDF (300 DPI)</button>
+    <p class="hint" id="printHint"></p>
+
+    <div class="unlock" id="unlockBox">
+      <h3 id="lockTitle" data-i18n="lockTitle">Unlock Print-Ready PDF (No Watermark)</h3>
+      <p id="lockDesc" data-i18n="lockDesc">Free exports include a small studio mark on the back. Unlock to remove it.</p>
+      <div class="pay">
+        <a id="buySingle" class="btn" href="#" target="_blank" rel="noopener" data-i18n="buySingle">Buy single PDF</a>
+        <a id="buyBundle" class="btn" href="#" target="_blank" rel="noopener" data-i18n="buyBundle">Buy bundle (all sizes)</a>
+      </div>
+      <div class="lic">
+        <input id="licenseInput" class="inp" type="text" placeholder="PP-STR-2027-XXXX-XXXX" autocomplete="off">
+        <button id="applyLicense" class="btn" data-i18n="apply">Apply</button>
+        <span id="licenseMsg" class="licmsg"></span>
+      </div>
+    </div>
+
+    <p class="licmsg ok" id="unlockedMsg" hidden></p>
+
+    <details class="cfg">
+      <summary data-i18n="cfgTitle">Checkout settings (Payhip URLs)</summary>
+      <label class="fld"><span data-i18n="cfgSingle">Single PDF URL</span><input id="payhipSingle" class="inp" type="url"></label>
+      <label class="fld"><span data-i18n="cfgBundle">Bundle URL</span><input id="payhipBundle" class="inp" type="url"></label>
+    </details>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="app.js"></script>
+<script src="export-pdf.js"></script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Are the PDFs really print-shop ready?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every export embeds a 3 mm bleed, crop marks and exact TrimBox / BleedBox, so copy centers can print straight from the file."}},
+    {"@type":"Question","name":"What paper works best?","acceptedAnswer":{"@type":"Answer","text":"250-350 gsm matte card stock feels premium. For home printing, A4 or US Letter folded into A5 works beautifully."}},
+    {"@type":"Question","name":"Do I need an account or internet connection?","acceptedAnswer":{"@type":"Answer","text":"No. PaperPulse runs entirely in your browser and saves your draft locally, so it even works offline."}},
+    {"@type":"Question","name":"What happens when I unlock?","acceptedAnswer":{"@type":"Answer","text":"You get watermark-free exports plus the bundle of every size and occasion."}}
+  ]
+}
+</script>
+</body>
+</html>
