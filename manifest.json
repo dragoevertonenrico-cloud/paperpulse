@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "note": "Optional local AI artwork. If this file or any image is missing (localhost / GitHub Pages offline), PaperPulse falls back to its built-in procedural SVG/canvas art automatically.",
+  "assets": [
+    {
+      "id": "botanical-01",
+      "src": "assets/art/botanical-01.svg",
+      "styles": ["botanical"],
+      "tags": ["birthday", "wedding", "babyshower", "mothersday", "thankyou"],
+      "label": {
+        "en": "Watercolor sprig",
+        "it": "Ramoscello ad acquerello",
+        "es": "Ramita de acuarela",
+        "de": "Aquarell-Zweig"
+      }
+    },
+    {
+      "id": "geometric-01",
+      "src": "assets/art/geometric-01.svg",
+      "styles": ["swiss", "minimal"],
+      "tags": ["graduation", "thankyou"],
+      "label": {
+        "en": "Geometric arcs",
+        "it": "Archi geometrici",
+        "es": "Arcos geométricos",
+        "de": "Geometrische Bögen"
+      }
+    }
+  ]
+}
